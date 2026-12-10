@@ -452,7 +452,6 @@
 .sr-sug { background:#fff; margin:8px 12px 0; border-radius:10px; overflow:hidden; }
 .sr-it { display:flex; align-items:center; padding:11px 12px; font-size:13.5px; color:#333; border-bottom:1px solid #F2F3F5; cursor:pointer; }
 .sr-it:last-child { border-bottom:none; }
-.sr-it .ic { font-size:13px; margin-right:8px; opacity:.55; }
 .sr-it .tx { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .sr-it em { font-style:normal; font-size:11px; color:#9AA3AF; margin-left:10px; flex-shrink:0; }
 .sr-sec { display:flex; align-items:baseline; padding:16px 14px 10px; }
@@ -460,10 +459,10 @@
 .sr-sec span { margin-left:auto; font-size:12.5px; color:#2E7BF6; cursor:pointer; }
 .sr-chips { display:flex; flex-wrap:wrap; gap:10px; padding:0 14px; }
 .sr-chips div { background:#fff; border-radius:6px; padding:9px 13px; font-size:13px; color:#333; cursor:pointer; }
-.sr-hot { margin:4px 12px 20px; background:#EAF2FE; border-radius:12px; padding:4px 0; }
+.sr-hot { margin:4px 12px 20px; border-radius:12px; padding:4px 0; }
 .sr-row { display:flex; align-items:center; padding:12px 14px; cursor:pointer; }
-.sr-row .no { width:26px; font-size:14px; font-weight:700; color:#2E7BF6; flex-shrink:0; }
-.sr-row .tx { font-size:13.5px; color:#2E7BF6; font-weight:600; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sr-row .no { width:26px; font-size:14px; font-weight:700; flex-shrink:0; }
+.sr-row .tx { font-size:13.5px; font-weight:600; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .sr-row em { font-style:normal; font-size:11.5px; color:#9AA3AF; margin-left:10px; flex-shrink:0; }
 /* ================= 川商通首页（整图+热区，严格按新设计稿） ================= */
 .sh-root { position:relative; min-height:100%; background:#F5F7FB; }
@@ -941,6 +940,8 @@ function searchMatch(kw){
   return srItems().filter(x=>x[0].toLowerCase().indexOf(kw)>-1).slice(0,20);
 }
 function searchHomePage(){
+  const th = THEME[S.client];
+  const hotBg = S.client==='shang' ? '#EAF2FE' : '#EDF9F1';
   const hist = (S.searchHist&&S.searchHist.length) ? S.searchHist : SEARCH_HIST0;
   const chips = hist.map(t=>'<div onclick="runSearch(\''+t+'\')">'+t+'</div>').join('');
   const hot = SEARCH_HOT.map((h,i)=>'<div class="sr-row" onclick="runSearch(\''+h[0]+'\')"><b class="no">'+(i+1)+'</b><span class="tx">'+h[0]+'</span><em>'+h[1]+'</em></div>').join('');
@@ -955,7 +956,7 @@ function searchHomePage(){
     <div class="sr-sec"><b>历史记录</b><span onclick="clrHist()">清空</span></div>
     <div class="sr-chips">${chips}</div>
     <div class="sr-sec"><b>🔥 大家都在搜</b></div>
-    <div class="sr-hot">${hot}</div>
+    <div class="sr-hot" style="background:${hotBg};color:${th.main}">${hot}</div>
   </div>
 </div>`;
 }
@@ -963,7 +964,7 @@ function srSuggest(kw){
   const box=$('srSug'), main=$('srMain'); if(!box||!main) return;
   const m = searchMatch(kw);
   if(!kw.trim()||!m.length){ box.style.display='none'; main.style.display='block'; return; }
-  box.innerHTML = m.map(x=>'<div class="sr-it" onclick="runSearch(\''+x[0]+'\')"><span class="ic">🔍</span><span class="tx">'+x[0]+'</span><em>'+x[1]+'</em></div>').join('');
+  box.innerHTML = m.map(x=>'<div class="sr-it" onclick="runSearch(\''+x[0]+'\')"><span class="tx">'+x[0]+'</span><em>'+x[1]+'</em></div>').join('');
   box.style.display='block'; main.style.display='none';
 }
 function runSearch(kw){ kw=(kw||'').trim(); if(!kw) return; S.searchKw=kw; go('search'); }
