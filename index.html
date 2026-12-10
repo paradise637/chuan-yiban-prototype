@@ -563,7 +563,15 @@
 .c-mp2 { margin:13px 15px 0; border-radius:12px; overflow:hidden; background:#fff; cursor:pointer; }
 .c-mp2 img { display:block; width:100%; height:auto; }
 </style>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script></head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00B45A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="川易办">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+</head>
 <body>
   <div class="phone">
     <div class="notch"></div>
@@ -1548,6 +1556,29 @@ function hbnSwitch(){
 }
 function hbnSet(i){ if(typeof event !== 'undefined') event.stopPropagation(); if(HBN.idx !== i){ HBN.idx = i; hbnSwitch(); } }
 if(!HBN.timer){ HBN.timer = setInterval(hbnSwitch, 3000); }
+</script>
+<script>
+/* App 化提示：首次访问提示添加到主屏幕 */
+(function(){
+  try{
+    if(localStorage.getItem('pwa_tip_dismissed')) return;
+    var standalone = window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone);
+    if(standalone) return;
+    var bar = document.createElement('div');
+    bar.id = 'pwa-tip';
+    bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:18px;z-index:2147483000;background:rgba(20,30,26,.92);color:#fff;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.5;font-family:-apple-system,"Microsoft YaHei",sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);display:flex;align-items:center;gap:10px;';
+    var msg = document.createElement('div');
+    msg.style.cssText = 'flex:1';
+    msg.innerHTML = '💡 获得完整 App 体验：点击浏览器菜单，选择「添加到主屏幕 / 添加到桌面」，打开即为全屏应用';
+    var btn = document.createElement('div');
+    btn.textContent = '知道了';
+    btn.style.cssText = 'flex-shrink:0;background:#00B45A;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:600;';
+    btn.onclick = function(){ localStorage.setItem('pwa_tip_dismissed','1'); bar.remove(); };
+    bar.appendChild(msg); bar.appendChild(btn);
+    document.body.appendChild(bar);
+    setTimeout(function(){ var b=document.getElementById('pwa-tip'); if(b){ localStorage.setItem('pwa_tip_dismissed','1'); b.remove(); } }, 8000);
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
