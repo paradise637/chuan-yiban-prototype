@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=375, viewport-fit=cover">
 <title>川易办 / 川商通 移动端原型</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family:"PingFang SC","Microsoft YaHei",sans-serif; -webkit-tap-highlight-color:transparent; }
@@ -575,6 +575,19 @@
   .h8-status { display:none !important; }
   /* 底部导航避开 Home Indicator 横条 */
   .tabbar { height: calc(72px + env(safe-area-inset-bottom, 0px)) !important; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important; }
+  /* 川商通系整图页：布局视口固定375后，裁掉素材自带状态栏，安全区用页面头部色填充 */
+  .sh-root, .lq-root, .cs-root, .hd-root, .mm-root { padding-top: env(safe-area-inset-top, 0px); }
+  .sh-root, .lq-root, .cs-root, .mm-root { background:#1B4FA8; }
+  .hd-root { background:#2E7BF6; }
+  .sh-hero { height:261.5px; background-size:100% auto; background-position:0 -44px; }
+  .sh-hero > .sh-hit { transform:translateY(-44px); }
+  .lq-hero { height:203.6px; background-size:100% auto; background-position:0 -44px; }
+  .lq-hero > .lq-hit { transform:translateY(-44px); }
+  .cs-hero { height:197.3px; background-size:100% auto; background-position:0 -44px; }
+  .cs-hero > .cs-hit { transform:translateY(-44px); }
+  .hd-hero { height:156.3px; background-size:100% auto; background-position:0 -44px; }
+  .mm-body { clip-path: inset(44px 0 0 0); margin-top:-44px; }
+  .mm-root .mm-hit { transform:translateY(-44px); }
 }
 </style>
 <link rel="manifest" href="manifest.json">
