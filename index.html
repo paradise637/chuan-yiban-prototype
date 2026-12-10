@@ -894,6 +894,7 @@ const BS_DATA = {
 function setHall(h){ S.hall = h; render(); }
 function setSub(s){ S.bsSub = s; S.bsCat = 0; render(); }
 function setCat(i){ S.bsCat = i; render(); }
+function openGuide(t){ S.guideItem = t; go('guide'); }
 
 const B_HALLS = [
   ['成都市政务服务中心', '0.8公里', '青羊区草市街街道双眼井社区草市街2号', '周一至周五08:30-11:30;14:00-17:30', 1, 0],
@@ -946,7 +947,7 @@ function bsPage(){
   if(ci >= groups.length) ci = 0;
   const subs = ['按生命周期','按主题','按部门'].map(t => `<span class="${sub===t?'on':''}" onclick="setSub('${t}')">${t}</span>`).join('');
   const left = groups.map((gp, i) => `<div class="${i===ci?'on':''}" onclick="setCat(${i})">${gp[0]}</div>`).join('');
-  const right = groups[ci][1].map(t => `<div class="b-item" onclick="go('guide')"><span>${t}</span><i>›</i></div>`).join('');
+  const right = groups[ci][1].map(t => `<div class="b-item" onclick="openGuide('${t}')"><span>${t}</span><i>›</i></div>`).join('');
 
   return head + `
   <div class="b-sub">${subs}</div>
@@ -1001,7 +1002,7 @@ function aiPage(){
 /* ---------- 办事指南（按设计稿 1:1 还原） ---------- */
 function guidePage(){
   return `<div class="gd-root">
-  <div class="gd-nav"><i onclick="go('service')">‹</i><b>新生儿出生一件事</b></div>
+  <div class="gd-nav"><i onclick="go('service')">‹</i><b>${S.guideItem||'新生儿出生一件事'}</b></div>
   <img class="gd-body" src="${AST.gd_body}">
   <div class="gd-btn" onclick="toast('功能待开发，敬请期待')">开始申领</div>
 </div>`;
@@ -1532,7 +1533,7 @@ function servicePage(client){
   let inner;
   if(S.hall==='线上办'){
     inner = '<div class="cattab" style="background:#fff">'+
-      catTab('按生命周期')+catTab('按主题')+catTab('按部门')+'</div>'+
+      oldCatTab('按生命周期')+oldCatTab('按主题')+oldCatTab('按部门')+'</div>'+
       '<div class="split"><div class="left" id="catLeft"></div><div class="right" id="catRight"></div></div>';
     setTimeout(fillCat,0);
   } else {
@@ -1545,13 +1546,13 @@ function servicePage(client){
     : headHtml({});
   return banner +
     '<div class="card" style="margin-top:'+(client==='shang'?'-18px':'10px')+'"><div class="cattab" style="border:none;padding:0">'+
-      '<span class="'+(S.hall==='线上办'?'on':'')+'" onclick="setHall(\'线上办\')">线上办</span>'+
-      '<span class="'+(S.hall==='线下办'?'on':'')+'" onclick="setHall(\'线下办\')">线下办</span></div></div>'+
+      '<span class="'+(S.hall==='线上办'?'on':'')+'" onclick="oldSetHall(\'线上办\')">线上办</span>'+
+      '<span class="'+(S.hall==='线下办'?'on':'')+'" onclick="oldSetHall(\'线下办\')">线下办</span></div></div>'+
     inner;
 }
-function catTab(t){ return '<span class="'+(S.cat===t?'on':'')+'" onclick="setCat(\''+t+'\')">'+t+'</span>'; }
-function setCat(t){ S.cat=t; render(); }
-function setHall(t){ S.hall=t; render(); }
+function oldCatTab(t){ return '<span class="'+(S.cat===t?'on':'')+'" onclick="oldSetCat(\''+t+'\')">'+t+'</span>'; }
+function oldSetCat(t){ S.cat=t; render(); }
+function oldSetHall(t){ S.hall=t; render(); }
 function hall(n,d,s){ return '<div class="card"><div style="display:flex;align-items:center"><b style="font-size:14px">'+n+'</b><span style="margin-left:auto;color:#c4c9d1">›</span></div>'+
   '<div style="font-size:12px;color:#888;margin:6px 0">'+d+' | 青羊区草市街街道…</div>'+
   '<div style="font-size:12px;color:#07c05d;margin-bottom:8px">'+s+' | 上午9:00-12:00 下午14:00-18:00</div>'+
