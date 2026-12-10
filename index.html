@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>川易办 / 川商通 移动端原型</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family:"PingFang SC","Microsoft YaHei",sans-serif; -webkit-tap-highlight-color:transparent; }
@@ -568,10 +568,17 @@
   .phone { width:100vw !important; height:100vh !important; height:100dvh !important; background:#fff !important; border-radius:0 !important; padding:0 !important; box-shadow:none !important; }
   .screen { border-radius:0 !important; }
   .notch { display:none !important; }
+  /* 假状态栏变成安全区垫条：高度自适应灵动岛/刘海，颜色沿用每页状态栏配色 */
+  .statusbar { height: env(safe-area-inset-top, 0px) !important; padding:0 !important; overflow:hidden; }
+  .statusbar span, .statusbar svg, .statusbar .si { display:none !important; }
+  /* 首页头图自带的状态栏图案隐藏，系统时间直接叠在头图绿色背景上 */
+  .h8-status { display:none !important; }
+  /* 底部导航避开 Home Indicator 横条 */
+  .tabbar { height: calc(72px + env(safe-area-inset-bottom, 0px)) !important; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important; }
 }
 </style>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#00B45A">
+<meta name="theme-color" content="#10C166">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
