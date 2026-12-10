@@ -1,0 +1,24 @@
+{
+ "name": "川易办·川商通 移动端原型",
+ "short_name": "川易办",
+ "description": "四川省数字政府项目（川易办、川商通）移动端交互原型",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#ffffff",
+ "theme_color": "#00B45A",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
