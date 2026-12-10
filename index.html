@@ -562,6 +562,13 @@
 .h8-bdots i.on { background:#3a86d6; width:14px; }
 .c-mp2 { margin:13px 15px 0; border-radius:12px; overflow:hidden; background:#fff; cursor:pointer; }
 .c-mp2 img { display:block; width:100%; height:auto; }
+/* ===== 手机真机全屏（去仿真边框） ===== */
+@media (max-width: 500px) {
+  body { padding:0 !important; background:#fff !important; }
+  .phone { width:100vw !important; height:100vh !important; height:100dvh !important; background:#fff !important; border-radius:0 !important; padding:0 !important; box-shadow:none !important; }
+  .screen { border-radius:0 !important; }
+  .notch { display:none !important; }
+}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#00B45A">
