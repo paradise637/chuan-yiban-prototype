@@ -441,6 +441,30 @@
   background:linear-gradient(90deg,#3E8CFD,#2C79F2); color:#fff; font-size:17px; font-weight:600;
   display:flex; align-items:center; justify-content:center; cursor:pointer; }
 .gd-btn:active { opacity:.88; }
+/* ================= 搜索首页（历史记录+大家都在搜+模糊搜索） ================= */
+.sr-root { min-height:100%; background:#F5F7FA; }
+.sr-nav { display:flex; align-items:center; gap:10px; padding:10px 12px; background:#fff; }
+.sr-nav .bk { font-size:22px; color:#1b1b1b; cursor:pointer; line-height:1; }
+.sr-box { flex:1; display:flex; align-items:center; background:#F2F4F7; border-radius:8px; height:34px; padding:0 10px; gap:6px; }
+.sr-box input { flex:1; min-width:0; border:0; outline:0; background:transparent; font-size:13.5px; color:#222; font-family:inherit; }
+.sr-box input::placeholder { color:#9AA3AF; }
+.sr-nav .cc { font-size:14px; color:#2E7BF6; cursor:pointer; }
+.sr-sug { background:#fff; margin:8px 12px 0; border-radius:10px; overflow:hidden; }
+.sr-it { display:flex; align-items:center; padding:11px 12px; font-size:13.5px; color:#333; border-bottom:1px solid #F2F3F5; cursor:pointer; }
+.sr-it:last-child { border-bottom:none; }
+.sr-it .ic { font-size:13px; margin-right:8px; opacity:.55; }
+.sr-it .tx { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sr-it em { font-style:normal; font-size:11px; color:#9AA3AF; margin-left:10px; flex-shrink:0; }
+.sr-sec { display:flex; align-items:baseline; padding:16px 14px 10px; }
+.sr-sec b { font-size:16px; color:#1b1b1b; }
+.sr-sec span { margin-left:auto; font-size:12.5px; color:#2E7BF6; cursor:pointer; }
+.sr-chips { display:flex; flex-wrap:wrap; gap:10px; padding:0 14px; }
+.sr-chips div { background:#fff; border-radius:6px; padding:9px 13px; font-size:13px; color:#333; cursor:pointer; }
+.sr-hot { margin:4px 12px 20px; background:#EAF2FE; border-radius:12px; padding:4px 0; }
+.sr-row { display:flex; align-items:center; padding:12px 14px; cursor:pointer; }
+.sr-row .no { width:26px; font-size:14px; font-weight:700; color:#2E7BF6; flex-shrink:0; }
+.sr-row .tx { font-size:13.5px; color:#2E7BF6; font-weight:600; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sr-row em { font-style:normal; font-size:11.5px; color:#9AA3AF; margin-left:10px; flex-shrink:0; }
 /* ================= 川商通首页（整图+热区，严格按新设计稿） ================= */
 .sh-root { position:relative; min-height:100%; background:#F5F7FB; }
 .sh-body { display:block; width:375px; height:auto; }
@@ -711,7 +735,7 @@ function renderTab(){
     }
   });
   $('tabbar').innerHTML = h;
-  $('tabbar').style.display = (S.page==='guide'||S.page==='search'||S.page==='profile'||S.page==='archive'||S.page==='assistant'||S.page==='qrcode'||S.page==='ai2')?'none':'flex';
+  $('tabbar').style.display = (S.page==='guide'||S.page==='search'||S.page==='searchhome'||S.page==='profile'||S.page==='archive'||S.page==='assistant'||S.page==='qrcode'||S.page==='ai2')?'none':'flex';
 }
 
 /* ===================== 公共头部 ===================== */
@@ -739,9 +763,9 @@ function segHtml(){
 
 /* ===================== 演示流程：开办餐饮店（●演示项） ===================== */
 function doSearch(){
-  const kw = ($('kw')&&$('kw').value.trim()) || '开办餐饮店';
-  navTo(()=>{ S.page='search'; S.searchKw=kw; render(); });
+  navTo(()=>{ S.retPage=S.page; S.page='searchhome'; render(); });
 }
+function goBack(){ go(S.retPage||'home'); }
 function tryApply(){
   // ●演示：依据办理主体校验当前身份
   if(S.identity==='个人'){
@@ -890,6 +914,60 @@ const BS_DATA = {
     ['公安厅', ['居民身份证办理', '户口迁移', '居住证申领', '出入境证件办理', '无犯罪记录证明']]
   ]
 };
+
+/* ---------- 搜索首页数据（预设事项名称，支持模糊匹配） ---------- */
+const SEARCH_HOT = [
+  ['服务记录查询','志愿服务'],['活动扫码计时','志愿服务'],['医保余额查询','医保'],
+  ['社保卡信息查询','社保·就业'],['社保卡遗失补卡申请','社保·就业'],['社保卡领卡启用','社保·就业'],
+  ['社保卡挂失','社保·就业'],['查询预约申领记录','生育'],['志愿活动报名','志愿服务'],
+  ['地图标注全省出入境办证点、自助签注机','出入境']
+];
+const SEARCH_HIST0 = ['机动车驾驶证公证指引','个人参保信息查询','社保','公积金','申领出生医学证明'];
+let _SR_ITEMS = null;
+function srItems(){
+  if(_SR_ITEMS) return _SR_ITEMS;
+  const arr = [];
+  Object.keys(BS_DATA).forEach(sub=>BS_DATA[sub].forEach(gp=>gp[1].forEach(n=>arr.push([n,gp[0]]))));
+  [['开办餐饮店','市场监管'],['开办餐饮店一件事','一件事'],['开办运输企业一件事','一件事'],
+   ['企业开办一件事','一件事'],['企业信息变更一件事','一件事'],['企业注销登记一件事','一件事'],
+   ['开办超市','商贸'],['开办旅馆','商贸'],['食品经营许可证核发','市场监管'],
+   ['食品经营许可变更','市场监管'],['食品经营许可注销','市场监管'],['餐饮服务食品安全等级查询','市场监管']]
+    .forEach(x=>arr.push(x));
+  return _SR_ITEMS = arr;
+}
+function searchMatch(kw){
+  kw = (kw||'').trim().toLowerCase();
+  if(!kw) return [];
+  return srItems().filter(x=>x[0].toLowerCase().indexOf(kw)>-1).slice(0,20);
+}
+function searchHomePage(){
+  const hist = (S.searchHist&&S.searchHist.length) ? S.searchHist : SEARCH_HIST0;
+  const chips = hist.map(t=>'<div onclick="runSearch(\''+t+'\')">'+t+'</div>').join('');
+  const hot = SEARCH_HOT.map((h,i)=>'<div class="sr-row" onclick="runSearch(\''+h[0]+'\')"><b class="no">'+(i+1)+'</b><span class="tx">'+h[0]+'</span><em>'+h[1]+'</em></div>').join('');
+  return `<div class="sr-root">
+  <div class="sr-nav">
+    <span class="bk" onclick="goBack()">‹</span>
+    <div class="sr-box"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#9AA3AF" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.8"/><path d="M10.6 10.6L14.4 14.4"/></svg><input id="srIn" placeholder="服务记录查询" oninput="srSuggest(this.value)" onkeydown="if(event.key==='Enter')runSearch(this.value)"></div>
+    <span class="cc" onclick="goBack()">取消</span>
+  </div>
+  <div id="srSug" class="sr-sug" style="display:none"></div>
+  <div id="srMain">
+    <div class="sr-sec"><b>历史记录</b><span onclick="clrHist()">清空</span></div>
+    <div class="sr-chips">${chips}</div>
+    <div class="sr-sec"><b>🔥 大家都在搜</b></div>
+    <div class="sr-hot">${hot}</div>
+  </div>
+</div>`;
+}
+function srSuggest(kw){
+  const box=$('srSug'), main=$('srMain'); if(!box||!main) return;
+  const m = searchMatch(kw);
+  if(!kw.trim()||!m.length){ box.style.display='none'; main.style.display='block'; return; }
+  box.innerHTML = m.map(x=>'<div class="sr-it" onclick="runSearch(\''+x[0]+'\')"><span class="ic">🔍</span><span class="tx">'+x[0]+'</span><em>'+x[1]+'</em></div>').join('');
+  box.style.display='block'; main.style.display='none';
+}
+function runSearch(kw){ kw=(kw||'').trim(); if(!kw) return; S.searchKw=kw; go('search'); }
+function clrHist(){ S.searchHist=[]; render(); }
 
 function setHall(h){ S.hall = h; render(); }
 function setSub(s){ S.bsSub = s; S.bsCat = 0; render(); }
@@ -1467,20 +1545,37 @@ archive(){ return archivePage(); },
 /* ---------- 互动（川商通） / 办事攻略+咨询投诉（需求10/11/12） ---------- */
 hudong(){ return hudongPage(); },
 
-/* ---------- 搜索结果（●演示 需求2/3） ---------- */
+/* ---------- 搜索首页（历史记录+大家都在搜） / 搜索结果 ---------- */
+searchhome(){ return searchHomePage(); },
 search(){
   const th = THEME[S.client];
   const kw = S.searchKw||'开办餐饮店';
+  const m = searchMatch(kw);
+  const ONE_DESC = {
+    '开办餐饮店一件事':'集成食品经营许可、户外招牌设置、消防安全检查等事项一次办理',
+    '开办运输企业一件事':'集成道路运输经营许可、车辆营运证配发、驾驶员从业资格认定等事项一次办理',
+    '企业开办一件事':'集成设立登记、印章刻制、发票申领、社保登记等事项一次办理',
+    '企业信息变更一件事':'集成市场监管、税务、社保等领域变更登记事项一次办理',
+    '企业注销登记一件事':'集成清税注销、社保注销、印章缴销等事项一次办理'
+  };
+  const ones = m.filter(x=>x[0].indexOf('一件事')>-1);
+  const rest = m.filter(x=>x[0].indexOf('一件事')<0);
+  const cards = ones.map(x=>{
+    const corp = /企业|运输|餐饮|超市|旅馆|商标/.test(x[0]);
+    return '<div class="card" style="border:1px solid #d6ecff">'+
+      '<div style="display:flex;align-items:center"><b style="font-size:15px">'+x[0]+'</b><span class="pill b" style="margin-left:auto">一件事</span></div>'+
+      '<div style="font-size:12px;color:#888;margin:8px 0">'+(ONE_DESC[x[0]]||'集成相关关联事项，一次申报、并联审批、限时办结')+'</div>'+
+      '<div style="font-size:12px;color:#888">办理主体：<b style="color:#e85454">'+(corp?'法人用户':'个人用户')+'</b></div>'+
+      '<button onclick="tryApply()" style="margin-top:12px;width:100%;padding:11px;border:none;border-radius:8px;background:'+th.main+';color:#fff;font-size:14px;font-weight:700;cursor:pointer">在线办理</button></div>';
+  }).join('');
+  const rows = rest.map(x=>'<div class="list-item" onclick="openGuide(\''+x[0]+'\')">'+x[0]+'<span class="arrow">›</span></div>').join('');
+  const body = m.length
+    ? cards + (rows ? '<div class="card">'+rows+'</div>' : '')
+    : '<div style="text-align:center;padding:60px 20px;color:#9AA3AF;font-size:13px">未找到与"'+kw+'"相关的事项<br><span style="font-size:12px">换个关键词试试，例如：餐饮、社保、公积金</span></div>';
   return '<div class="hd" style="background:'+th.bg+'"><div class="top">'+
-    '<span style="cursor:pointer" onclick="go(\'home\')">‹</span>'+
-    '<div class="searchbar" style="flex:1"><span style="color:#9aa3af">🔍</span><input value="'+kw+'" readonly><span class="sbtn" onclick="doSearch()">搜索</span></div></div></div>'+
-  '<div style="padding:10px 12px;font-size:12px;color:#888">为您匹配到相关"一件事"政务服务事项</div>'+
-  '<div class="card" style="border:1px solid #d6ecff">'+
-    '<div style="display:flex;align-items:center"><b style="font-size:15px">开办餐饮店一件事</b><span class="pill b" style="margin-left:auto">一件事</span></div>'+
-    '<div style="font-size:12px;color:#888;margin:8px 0">集成食品经营许可、户外招牌设置、消防安全检查等事项一次办理</div>'+
-    '<div style="font-size:12px;color:#888">办理主体：<b style="color:#e85454">法人用户</b></div>'+
-    '<button onclick="tryApply()" style="margin-top:12px;width:100%;padding:11px;border:none;border-radius:8px;background:'+th.main+';color:#fff;font-size:14px;font-weight:700;cursor:pointer">在线办理</button></div>'+
-  '<div class="card">'+li('开办餐饮店 · 办事指南')+li('食品经营许可 · 单独办理')+'</div>';
+    '<span style="cursor:pointer" onclick="goBack()">‹</span>'+
+    '<div class="searchbar" style="flex:1"><span style="color:#9aa3af">🔍</span><input value="'+kw+'" readonly><span class="sbtn" onclick="doSearch()">重新搜索</span></div></div></div>'+
+  '<div style="padding:10px 12px;font-size:12px;color:#888">为您匹配到 <b style="color:'+th.main+'">'+m.length+'</b> 个相关政务服务事项</div>'+ body;
 },
 
 /* ---------- 办事指南（需求7 办事指南） ---------- */
