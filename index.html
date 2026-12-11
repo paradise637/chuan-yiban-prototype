@@ -543,6 +543,27 @@
 .tl-d em { font-style:normal; margin-left:8px; font-size:11px; color:#9AA3AF; font-weight:400; }
 @keyframes tloat { 0%,100%{ box-shadow:0 0 0 1px #1F7BF5, 0 0 0 5px rgba(31,123,245,.12); } 50%{ box-shadow:0 0 0 1px #1F7BF5, 0 0 0 9px rgba(31,123,245,.04); } }
 .rc-note { margin-top:2px; font-size:11.5px; color:#8A93A6; background:#F6F9FD; border-radius:8px; padding:9px 10px; }
+/* ================= 川易办·川小智对话模式（绿色主题 + 知识库联想） ================= */
+.ac-root { position:relative; min-height:100%; background:#F2FAF5; display:flex; flex-direction:column; }
+.ac-root .zc-body { flex:1 0 auto; }
+.ac-root .zc-msg.u .zc-bubble { background:#00B45A; box-shadow:0 4px 12px rgba(0,180,90,.25); }
+.ac-root .zc-btns button { color:#0AA45C; border-color:#C6E8D6; }
+.ac-root .zc-btns button.pri { background:#00B45A; border-color:#00B45A; color:#fff; }
+.ac-root .zc-av { box-shadow:0 2px 8px rgba(0,180,90,.15); }
+.ac-root .zc-nav .st { color:#0AA45C; background:#E3F6EC; }
+.ac-foot { position:sticky; bottom:0; background:linear-gradient(180deg,rgba(242,250,245,0),#F2FAF5 28%); padding:14px 12px 8px; }
+.ac-inbar { display:flex; align-items:center; gap:10px; background:#fff; border-radius:24px; height:46px; padding:0 8px 0 16px; box-shadow:0 4px 14px rgba(20,120,70,.12); }
+.ac-inbar input { flex:1; min-width:0; border:0; outline:0; background:transparent; font-size:14px; color:#222; font-family:inherit; }
+.ac-inbar input::placeholder { color:#9AA3AF; }
+.ac-send { width:34px; height:34px; border-radius:50%; background:#00B45A; display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; }
+.ac-send:active { opacity:.85; }
+.ac-note { text-align:center; font-size:10.5px; color:#9FB0A6; margin-top:8px; }
+.kb-intro { font-size:13px; line-height:1.6; color:#2B2F36; padding-bottom:4px; }
+.kb-i { display:flex; align-items:flex-start; gap:8px; padding:7px 0; cursor:pointer; }
+.kb-i i { width:18px; height:18px; border-radius:50%; background:#00B45A; color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-style:normal; margin-top:1px; }
+.kb-i span { flex:1; font-size:13px; line-height:1.55; color:#2B2F36; }
+.kb-i span b { color:#1b1b1b; }
+.kb-i:active { opacity:.75; }
 /* ================= 川商通首页（整图+热区，严格按新设计稿） ================= */
 .sh-root { position:relative; min-height:100%; background:#F5F7FB; }
 .sh-body { display:block; width:375px; height:auto; }
@@ -1157,10 +1178,175 @@ const AI_GRID = [
   ['ai_g4', 22.5, 21, '养老金资格<br>认证']
 ];
 
-function aiAsk(t){ go('ai2'); }
+/* ---------- 川小智知识库（预设办事指南，输入关键词模糊匹配标题推送） ---------- */
+const AI_KB = [
+{ t:'公积金', kw:['公积金','住房公积金','房贷','租房提取','公积金提取'],
+  intro:'您好！公积金业务种类较多，为了方便您准确咨询，我为您梳理了以下几类最常见的需求：',
+  items:[
+   {n:'公积金提取', d:'如果您是想把公积金账户里的钱取出来，比如用于买房、租房或装修，属于此项。',
+    g:{cond:'账户状态正常且连续足额缴存满 3 个月；符合购房、租房等提取情形之一；本人及配偶无未结清的公积金贷款。',
+       mat:'身份证、Ⅰ类银行储蓄卡；购房提取另需购房合同及付款凭证，租房提取的无房证明线上自动核验、免提交纸质件。',
+       flow:'川易办 APP → 公积金专区 → 提取申请 → 人脸核身 → 选择提取情形并确认金额 → 提交审批 → 审核通过后 T+1 到账。',
+       limit:'受理后 1 个工作日内完成审核，资金到账时限 T+1。'}},
+   {n:'公积金贷款', d:'如果您计划申请低利率的公积金贷款来购买住房，属于此项。',
+    g:{cond:'连续足额缴存满 6 个月；征信良好且无未结清公积金贷款；所购住房为本市行政区域内自住住房。',
+       mat:'购房合同、首付款凭证、婚姻证明、收入及缴存证明（流水线上自动调取）。',
+       flow:'线上预评估贷款额度 → 携材料至公积金贷款窗口面签 → 办理抵押登记 → 放款。',
+       limit:'自受理之日起 10 个工作日内完成审批。'}},
+   {n:'公积金查询', d:'如果您只是想查看账户余额、缴存明细或贷款进度，属于此项。',
+    g:{cond:'已完成实名认证的川易办个人用户。',
+       mat:'无需材料，人脸核身即可查询。',
+       flow:'川易办 APP → 公积金专区 → 账户查询 → 查看余额、缴存明细、贷款进度。',
+       limit:'实时出结果。'}},
+   {n:'公积金转移', d:'如果您换工作城市，需要把老家的公积金转到新城市，属于此项。',
+    g:{cond:'原账户已封存且新账户正常缴存；无未结清公积金贷款。',
+       mat:'线上申请无需材料，通过全国公积金异地转移接续平台办理。',
+       flow:'川易办 APP → 公积金专区 → 转移接续 → 填写原缴存城市 → 提交申请。',
+       limit:'全程网办，5 个工作日内办结。'}}],
+  tail:'此外，还有公积金缴存、信息变更、开具证明等其他业务也可能与您相关。请问您具体想咨询哪一项业务呢？' },
+{ t:'大厅预约', kw:['预约','怎么预约','大厅','取号','预约取号','排号'],
+  intro:'您可以通过「网上预约」提前锁定政务服务中心的办理号源，到场面签少排队。相关指南如下：',
+  items:[
+   {n:'大厅号源预约', d:'适合需要到窗口线下办理的事项，可预约未来 5 个工作日的时段。',
+    g:{cond:'已完成实名认证；每个事项每日限约 1 次。',
+       mat:'无需材料，凭预约码与本人身份证到场取号。',
+       flow:'川易办 APP → 预约取号 → 选择大厅与事项 → 选择时段 → 出示预约码现场取号。',
+       limit:'实时确认，爽约累计 3 次将限制预约 30 天。'}},
+   {n:'预约取消与改期', d:'行程有变时，可在预约时段开始前 2 小时取消或改期。',
+    g:{cond:'存在未到期的有效预约。',
+       mat:'无需材料。',
+       flow:'川易办 APP → 我的预约 → 选择预约单 → 取消或改期。',
+       limit:'即时生效。'}}],
+  tail:'请问您想预约哪个大厅、办理哪类事项呢？我也可以按您的事项直接为您推荐可预约时段。' },
+{ t:'社会保障卡', kw:['社保','社保卡','社会保障卡','社保卡申领','社保卡挂失'],
+  intro:'社保卡相关的常见需求，我为您梳理如下：',
+  items:[
+   {n:'社保卡申领', d:'首次申领或补换第三代社会保障卡，属于此项。',
+    g:{cond:'本省参保人员；已采集电子照片（未采集可现场采集）。',
+       mat:'身份证；代办另需代办人身份证及委托书。',
+       flow:'川易办 APP → 社保卡申领 → 确认参保信息 → 选择制卡银行与领取方式（邮寄免费）。',
+       limit:'制卡 5 个工作日，邮寄 3-5 天送达。'}},
+   {n:'社保卡挂失与解挂', d:'卡片丢失可即时挂失，找回后可解挂。',
+    g:{cond:'卡片状态正常或已临时挂失。',
+       mat:'无需材料，人脸核身办理。',
+       flow:'川易办 APP → 社保卡服务 → 挂失/解挂 → 人脸核身 → 即时生效。',
+       limit:'即时生效。'}}],
+  tail:'请问您具体想办理社保卡的哪一项业务呢？' },
+{ t:'异地就医', kw:['医保','异地就医','医保报销','就医备案','报销'],
+  intro:'医保异地就医的关键是「先备案、后就医」，我为您梳理如下：',
+  items:[
+   {n:'异地就医备案', d:'长期异地居住或临时外出就医前，先做备案即可直接刷卡结算。',
+    g:{cond:'参保状态正常；属于异地安置、异地转诊或临时外出就医情形之一。',
+       mat:'备案地与参保信息线上自动核验；转诊需上传转诊单。',
+       flow:'川易办 APP → 医保专区 → 异地就医备案 → 选择备案类型与备案地 → 提交即生效。',
+       limit:'普通备案即时生效，转诊备案 1 个工作日内生效。'}},
+   {n:'医疗费用手工报销', d:'未能直接刷卡结算的费用，可线上申请手工报销。',
+    g:{cond:'已产生符合报销范围的医疗费用且未直接结算。',
+       mat:'医疗费用发票、费用清单、出院记录（拍照上传）。',
+       flow:'川易办 APP → 医保专区 → 费用报销 → 上传材料 → 提交 → 等待审核拨付。',
+       limit:'受理后 15 个工作日内审核拨付。'}}],
+  tail:'请问您是长期异地居住，还是临时外出就医呢？' },
+{ t:'落户入户', kw:['入户','落户','户口','人才引进','迁户','工作地入户'],
+  intro:'成都落户渠道较多，我为您梳理了最常见的几类：',
+  items:[
+   {n:'人才引进落户', d:'本科及以上学历或技能人才，可先落户后就业。',
+    g:{cond:'全日制本科及以上学历（45 周岁以下），或技能等级符合条件的技能人才。',
+       mat:'毕业证（线上核验）、身份证；技能人才另需职业资格或技能等级证书。',
+       flow:'川易办 APP → 人才落户 → 学历核验 → 选择落户区县 → 线上申请 → 邮寄或自取户口页。',
+       limit:'受理后 3 个工作日内办结。'}},
+   {n:'购房入户与积分落户', d:'符合条件可凭房产或积分申请入户。',
+    g:{cond:'在本市购买商品住宅并取得不动产权证，或积分达到当年度入户分值线。',
+       mat:'不动产权证、亲属关系证明；积分落户另需居住证及社保缴纳记录。',
+       flow:'川易办 APP → 户政专区 → 选择入户类型 → 上传材料 → 提交审核 → 预约办理户口迁移。',
+       limit:'受理后 10 个工作日内办结。'}}],
+  tail:'请问您的学历与当前参保情况如何？我可以帮您判断最适合的落户渠道。' },
+{ t:'开办餐饮店', kw:['餐饮','食品经营','开店','营业执照','餐馆','食品'],
+  intro:'开办餐饮店涉及营业执照与食品经营许可两个环节，我为您梳理如下：',
+  items:[
+   {n:'开办餐饮店一件事', d:'营业执照、户外招牌设置、消防安全检查打包一次办。',
+    g:{cond:'已确定经营场所并取得合法使用证明；拟从事热食类食品制售。',
+       mat:'身份证、经营场所使用证明、平面图、食品安全管理制度文本（线上模板自动生成）。',
+       flow:'川易办 APP → 搜索「开办餐饮店一件事」→ 一表填报 → 材料上传 → 联合审批 → 领取证照。',
+       limit:'受理后 12 个工作日内联合办结。'}},
+   {n:'食品经营许可证核发', d:'已领取营业执照，单独申请食品经营许可。',
+    g:{cond:'具有与经营规模相适应的经营场所与设备设施；配备食品安全管理人员。',
+       mat:'食品经营许可申请书（自动生成）、经营场所平面图、食品安全管理制度文本。',
+       flow:'川易办 APP → 搜索「食品经营许可」→ 填报上传 → 审核与现场核查 → 发证。',
+       limit:'受理后 10 个工作日内办结。'}}],
+  tail:'请问您的经营场所确定了吗？我可以按情形为您推荐「一件事」打包办理或单独核发两条路径。' }
+];
+function kbMatch(kw){
+  kw = (kw||'').trim().toLowerCase();
+  if(!kw) return -1;
+  for(var i=0;i<AI_KB.length;i++){ var k=AI_KB[i];
+    if(kw.indexOf(k.t.toLowerCase())>-1 || k.kw.some(function(w){ return kw.indexOf(w.toLowerCase())>-1; })) return i; }
+  for(var j=0;j<AI_KB.length;j++){ var k2=AI_KB[j];
+    if(k2.t.toLowerCase().indexOf(kw)>-1 || k2.kw.some(function(w){ var lw=w.toLowerCase(); return lw.indexOf(kw)>-1 && kw.length>=2; })) return j; }
+  return -1;
+}
+function kbReplyHtml(mi){
+  var k=AI_KB[mi];
+  var h='<div class="kb-intro">'+k.intro+'</div>';
+  k.items.forEach(function(it,ix){
+    h+='<div class="kb-i" onclick="kbPick('+mi+','+ix+')"><i>'+(ix+1)+'</i><span><b>'+it.n+'：</b>'+it.d+'</span></div>';
+  });
+  if(k.tail) h+='<div class="kb-intro" style="margin-top:4px">'+k.tail+'</div>';
+  return h;
+}
+function kbGuideHtml(it){
+  return '<div class="zc-tt">📖 办事指南 · '+it.n+'</div>'+
+    '<div class="zc-k">办理条件</div><div class="zc-v">'+it.g.cond+'</div>'+
+    '<div class="zc-k">所需材料</div><div class="zc-v">'+it.g.mat+'</div>'+
+    '<div class="zc-k">办理流程</div><div class="zc-v">'+it.g.flow+'</div>'+
+    '<div class="zc-k">办理时限</div><div class="zc-v">'+it.g.limit+'</div>';
+}
+function aiSendInput(){
+  var el=$('aiIn'); var kw=el?el.value:'';
+  if(!kw.trim()){ toast('请输入您想咨询的问题'); return; }
+  aiQuery(kw);
+}
+function aiQuery(t){
+  t=(t||'').trim(); if(!t) return;
+  if(!S.aiMode||!S.aiLog){ S.aiMode=1; S.aiLog=[]; }
+  S.aiLog.push({w:'u', t:t});
+  var mi=kbMatch(t);
+  if(mi>-1){ S.aiLog.push({w:'b', h:kbReplyHtml(mi)}); }
+  else {
+    var sug='<div class="kb-intro">这个问题我还在学习中，先试试下面这些热门咨询吧（点击可直接提问）：</div>';
+    AI_KB.slice(0,4).forEach(function(k,ix){
+      sug+='<div class="kb-i" onclick="aiQuery(\''+k.t+'\')"><i>'+(ix+1)+'</i><span><b>'+k.t+'</b></span></div>';
+    });
+    S.aiLog.push({w:'b', h:sug});
+  }
+  render(); aiScroll();
+}
+function kbPick(ki,ix){
+  var it=AI_KB[ki].items[ix];
+  S.aiLog.push({w:'u', t:it.n});
+  S.aiLog.push({w:'b', h:kbGuideHtml(it)});
+  render(); aiScroll();
+}
+function aiBack(){ S.aiMode=0; S.aiLog=null; render(); }
+function aiScroll(){ setTimeout(function(){ var p=$('page'); if(p) p.scrollTop=p.scrollHeight; },60); }
+function aiChatPage(){
+  var msgs=(S.aiLog||[]).map(function(m){
+    return m.w==='u' ? '<div class="zc-msg u"><div class="zc-bubble">'+m.t+'</div></div>'
+                     : '<div class="zc-msg"><img class="zc-av" src="'+AST.avatar+'"><div class="zc-bubble">'+m.h+'</div></div>';
+  }).join('');
+  return '<div class="ac-root">'+
+    '<div class="zc-nav"><span class="bk" onclick="aiBack()">‹</span><b>川小智 · 智能咨询</b><span class="st">演示</span></div>'+
+    '<div class="zc-body">'+msgs+'</div>'+
+    '<div class="ac-foot"><div class="ac-inbar">'+
+      '<input id="aiIn" placeholder="请输入您想咨询的问题，如：公积金" onkeydown="if(event.key===\'Enter\')aiSendInput()">'+
+      '<span class="ac-send" onclick="aiSendInput()"><svg width="16" height="16" viewBox="0 0 16 16" fill="#fff"><path d="M14.7 1.3L1.4 6.6c-.6.3-.6 1.2.1 1.4l4.6 1.5 1.5 4.6c.2.7 1.1.7 1.4.1L15.3 2.3c.2-.5-.2-.9-.6-1z"/></svg></span>'+
+      '</div><div class="ac-note">内容由AI生成，仅供参考</div></div>'+
+  '</div>';
+}
+function aiAsk(t){ if(t&&t!=='已发送'&&t!=='正在聆听…') aiQuery(t); }
 
 function aiPage(){
-  const rows = AI_ROWS.map(r => `<div class="ai-row ${r[3]}" onclick="aiAsk('${r[1]}')">
+  if(S.aiMode) return aiChatPage();
+  const rows = AI_ROWS.map(r => `<div class="ai-row ${r[3]}" onclick="aiQuery('${r[2]}')">
       <span class="lb"><img src="${AST[r[0]]}">${r[1]}</span>
       <span class="tx">${r[2]}</span></div>`).join('');
   const grid = AI_GRID.map(g => `<div class="ai-card" onclick="aiAsk('${g[3].replace(/<br>/g,'')}')">
@@ -1178,8 +1364,8 @@ function aiPage(){
   </div>
   <div class="ai-bottom">
     <div class="ai-inrow">
-      <span class="ai-voice" onclick="aiAsk('正在聆听…')"><img src="${AST.ai_voice}"></span>
-      <div class="ai-field"><input placeholder="请输入您想咨询的问题" onkeydown="if(event.key==='Enter')aiAsk('已发送')"><span class="ai-send" onclick="aiAsk('已发送')"><img src="${AST.ai_send}"></span></div>
+      <span class="ai-voice" onclick="toast('语音输入演示中，请直接键入文字提问')"><img src="${AST.ai_voice}"></span>
+      <div class="ai-field"><input id="aiIn" placeholder="请输入您想咨询的问题，如：公积金" onkeydown="if(event.key==='Enter')aiSendInput()"><span class="ai-send" onclick="aiSendInput()"><img src="${AST.ai_send}"></span></div>
     </div>
     <div class="ai-note">内容由AI生成，仅供参考</div>
   </div>
