@@ -2,7 +2,18 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=375, viewport-fit=cover">
+<meta name="viewport" content="width=375, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+<script>
+/* 屏蔽双指缩放：iOS Safari 不识别 user-scalable=no，需事件拦截 + touch-action 双保险 */
+(function(){
+  var st=document.createElement('style');
+  st.textContent='html,body{-webkit-touch-callout:none;touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}';
+  document.head.appendChild(st);
+  document.addEventListener('gesturestart',function(e){e.preventDefault();},{passive:false});
+  document.addEventListener('gesturechange',function(e){e.preventDefault();},{passive:false});
+  document.addEventListener('gestureend',function(e){e.preventDefault();},{passive:false});
+})();
+</script>
 <title>川易办 / 川商通 移动端原型</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family:"PingFang SC","Microsoft YaHei",sans-serif; -webkit-tap-highlight-color:transparent; }
