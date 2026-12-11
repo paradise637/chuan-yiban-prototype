@@ -491,6 +491,58 @@
   font-size:16px; font-weight:700; letter-spacing:4px; cursor:pointer; font-family:inherit; }
 .lg-btn:active { opacity:.88; }
 .lg-tip { margin-top:14px; text-align:center; font-size:11px; color:#AAB3C2; }
+/* ================= 川小智 · 边聊边办（DOM 会话流） ================= */
+.zc-root { min-height:100%; background:#F2F6FB; }
+.zc-nav { display:flex; align-items:center; height:44px; padding:0 12px; background:#fff; position:relative; border-bottom:1px solid #EEF2F8; }
+.zc-nav .bk { font-size:22px; color:#1b1b1b; cursor:pointer; line-height:1; }
+.zc-nav b { position:absolute; left:0; right:0; text-align:center; font-size:15px; color:#1b1b1b; pointer-events:none; }
+.zc-nav .st { margin-left:auto; font-size:10.5px; color:#1F7BF5; background:#EAF2FE; border-radius:10px; padding:3px 8px; position:relative; z-index:1; }
+.zc-body { padding:12px 10px 24px; }
+.zc-msg { display:flex; align-items:flex-start; gap:8px; margin-bottom:12px; }
+.zc-msg.u { justify-content:flex-end; }
+.zc-av { width:30px; height:30px; border-radius:50%; background:#fff; object-fit:cover; flex-shrink:0; box-shadow:0 2px 8px rgba(31,123,245,.15); }
+.zc-bubble { max-width:80%; background:#fff; border-radius:4px 12px 12px 12px; padding:10px 12px; font-size:13px; line-height:1.55; color:#2B2F36; box-shadow:0 2px 10px rgba(30,80,160,.06); }
+.zc-msg.u .zc-bubble { background:#1F7BF5; color:#fff; border-radius:12px 4px 12px 12px; box-shadow:0 4px 12px rgba(31,123,245,.25); }
+.zc-card { background:#fff; border-radius:12px; padding:12px 12px 10px; flex:1; min-width:0; box-shadow:0 2px 10px rgba(30,80,160,.06); }
+.zc-tt { font-size:13.5px; font-weight:700; color:#1b1b1b; padding-bottom:8px; border-bottom:1px solid #F0F3F8; margin-bottom:6px; }
+.zc-row { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding:5px 0; font-size:12.5px; }
+.zc-row span { color:#8A93A6; flex-shrink:0; }
+.zc-row b { color:#1F2430; font-weight:600; text-align:right; }
+.zc-row b.ok { color:#0AA45C; }
+.zc-row b.bad { color:#E85454; }
+.zc-k { font-size:12px; color:#8A93A6; margin-top:6px; }
+.zc-v { font-size:12.5px; color:#2B2F36; line-height:1.5; }
+.zc-hint { margin-top:6px; font-size:11.5px; }
+.zc-hint.ok { color:#0AA45C; }
+.zc-hint.bad { color:#E85454; }
+.zc-btns { margin-top:10px; display:flex; gap:8px; }
+.zc-btns button { flex:1; height:36px; border-radius:18px; border:1px solid #D9E2EF; background:#fff; color:#1F7BF5; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; }
+.zc-btns button.pri { background:#1F7BF5; color:#fff; border-color:#1F7BF5; }
+.zc-btns button:active { opacity:.85; }
+/* ================= 办件记录（查看办理进度） ================= */
+.rc-root { min-height:100%; background:#F5F8FD; }
+.rc-nav { display:flex; align-items:center; height:46px; padding:0 12px; background:#fff; position:relative; }
+.rc-nav .bk { font-size:22px; color:#1b1b1b; cursor:pointer; line-height:1; }
+.rc-nav b { position:absolute; left:0; right:0; text-align:center; font-size:16px; color:#1b1b1b; pointer-events:none; }
+.rc-item { margin:12px; background:#fff; border-radius:12px; padding:14px; box-shadow:0 2px 10px rgba(30,80,160,.06); }
+.rc-top { display:flex; align-items:center; }
+.rc-top b { font-size:15px; color:#1b1b1b; }
+.rc-top .st { margin-left:auto; font-size:11px; color:#1F7BF5; background:#EAF2FE; border-radius:4px; padding:3px 8px; }
+.rc-no { margin-top:8px; font-size:11.5px; color:#8A93A6; }
+.rc-tl { margin-top:14px; padding-left:4px; }
+.tl-d { position:relative; padding:0 0 18px 26px; font-size:13px; color:#6B7688; }
+.tl-d i { position:absolute; left:0; top:2px; width:14px; height:14px; border-radius:50%; background:#E3E9F2; border:3px solid #fff; box-shadow:0 0 0 1px #E3E9F2; z-index:1; }
+.tl-d::before { content:''; position:absolute; left:7px; top:18px; bottom:0; width:2px; background:#E9EEF5; }
+.tl-d:last-child::before { display:none; }
+.tl-d.on { color:#1b1b1b; font-weight:600; }
+.tl-d.on i { background:#0AA45C; box-shadow:0 0 0 1px #0AA45C; }
+.tl-d.on::before { background:#BFE8D2; }
+.tl-d.cur { color:#1F7BF5; font-weight:700; }
+.tl-d.cur i { background:#1F7BF5; box-shadow:0 0 0 1px #1F7BF5; animation:tloat 1.6s infinite; }
+.tl-d.cur::before { background:#1F7BF5; }
+.tl-d em { font-style:normal; margin-left:8px; font-size:11px; color:#9AA3AF; font-weight:400; }
+@keyframes tloat { 0%,100%{ box-shadow:0 0 0 1px #1F7BF5, 0 0 0 5px rgba(31,123,245,.12); } 50%{ box-shadow:0 0 0 1px #1F7BF5, 0 0 0 9px rgba(31,123,245,.04); } }
+.rc-note { margin-top:2px; font-size:11.5px; color:#8A93A6; background:#F6F9FD; border-radius:8px; padding:9px 10px; }
 /* ================= 川商通首页（整图+热区，严格按新设计稿） ================= */
 .sh-root { position:relative; min-height:100%; background:#F5F7FB; }
 .sh-body { display:block; width:375px; height:auto; }
@@ -761,7 +813,7 @@ function renderTab(){
     }
   });
   $('tabbar').innerHTML = h;
-  $('tabbar').style.display = (S.page==='guide'||S.page==='search'||S.page==='searchhome'||S.page==='legalLogin'||S.page==='profile'||S.page==='archive'||S.page==='assistant'||S.page==='qrcode'||S.page==='ai2')?'none':'flex';
+  $('tabbar').style.display = (S.page==='guide'||S.page==='search'||S.page==='searchhome'||S.page==='legalLogin'||S.page==='records'||S.page==='profile'||S.page==='archive'||S.page==='assistant'||S.page==='qrcode'||S.page==='ai2')?'none':'flex';
 }
 
 /* ===================== 公共头部 ===================== */
@@ -1145,7 +1197,7 @@ function guidePage(){
 function shangHome(){
   const H=(l,t,w,h,act)=>`<div class="sh-hit" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px" onclick="${act}"></div>`;
   const T='toast(\'功能待开发，敬请期待\')';
-  const G4=["svcGo('svc_qycode')","svcGo('svc_qyspace')",T,"go('hudong')"];
+  const G4=["svcGo('svc_qycode')","svcGo('svc_qyspace')","go('records')","go('hudong')"];
   return `<div class="sh-root" data-sb="hide">
   <img class="sh-body" src="${AST.sg_sh}">
   ${H(179,48,32,38,T)}
@@ -1259,7 +1311,7 @@ function hudongPage(){
 function mineShPage(){
   const H=(l,t,w,h,act)=>`<div class="mm-hit" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px" onclick="${act}"></div>`;
   const T='toast(\'功能待开发，敬请期待\')';
-  const M4=[T,T,"svcGo('svc_qycode')","svcGo('svc_qyspace')"];
+  const M4=["go('records')",T,"svcGo('svc_qycode')","svcGo('svc_qyspace')"];
   const APP=[[0,592],[1,592],[2,592],[3,592],[0,672],[1,672],[2,672],[3,672],[0,752],[1,752],[2,752]];
   return `<div class="mm-root" data-sb="hide">
   <img class="mm-body" src="${AST.sg_mm}">
@@ -1280,8 +1332,114 @@ function mineShPage(){
 }
 
 /* ---------- 川商通·川小智（严格按新设计稿：整图+热区，欢迎/对话双态） ---------- */
-function xzGo(v){ S.aiView=v; render(); }
+function xzGo(v){
+  if(v==='biz'){ S.xzStep=0; S.xzFill=0; S.xzBad=0; S.xzUp=0; S.guideItem='开办餐饮店一件事'; }
+  S.aiView=v; render();
+}
+function xzAct(n){ S.xzStep=n; render(); xzScroll(); }
+function xzFillForm(){ S.xzFill=1; render(); xzScroll(); }
+function xzCheck(){
+  if(!S.xzFill){ S.xzBad=1; render(); xzScroll(); }
+  else { S.xzBad=0; S.xzStep=4; render(); xzScroll(); }
+}
+function xzUpload(){ S.xzUp=1; render(); xzScroll(); }
+function xzSubmit(){ S.xzStep=5; render(); xzScroll(); }
+function xzScroll(){ setTimeout(function(){ var p=$('page'); if(p) p.scrollTop=p.scrollHeight; },60); }
+
+/* ---------- 川小智 · 边聊边办（引导办件信息提交全流程） ---------- */
+function xzBizPage(){
+  const th = THEME[S.client];
+  const step = S.xzStep||0, fill = S.xzFill||step>=4, bad = S.xzBad&&!fill, up = S.xzUp||step>=5;
+  const U = t => '<div class="zc-msg u"><div class="zc-bubble">'+t+'</div></div>';
+  const B = t => '<div class="zc-msg"><img class="zc-av" src="'+AST.avatar+'"><div class="zc-bubble">'+t+'</div></div>';
+  const CARD = (tt, inner, btns) => '<div class="zc-msg"><img class="zc-av" src="'+AST.avatar+'"><div class="zc-card"><div class="zc-tt">'+tt+'</div>'+inner+
+    (btns?'<div class="zc-btns">'+btns.map(b=>'<button class="'+(b[1]||'')+'" onclick="'+b[2]+'">'+b[0]+'</button>').join('')+'</div>':'')+'</div></div>';
+  const ROW = (k,v,cls)=>'<div class="zc-row"><span>'+k+'</span><b class="'+(cls||'')+'">'+v+'</b></div>';
+  let h = '';
+  h += U('我想开办一家餐饮店，请用「边聊边办」帮我提交开办餐饮店一件事的申请');
+  /* ① 办事指南信息展示 */
+  h += B('好的，已为您匹配到「开办餐饮店一件事」，先看一下办事指南：');
+  h += CARD('📖 办事指南 · 开办餐饮店一件事',
+    '<div class="zc-k">办理条件</div><div class="zc-v">① 经营场所为合法商用建筑并取得使用证明 ② 已领取营业执照 ③ 从业人员经食品安全培训</div>'+
+    '<div class="zc-k">申请材料</div><div class="zc-v">食品经营许可申请书、营业执照、经营场所平面图、食品安全管理制度文本</div>'+
+    '<div class="zc-k">法定时限</div><div class="zc-v">受理后 12 个工作日</div>'+
+    '<div class="zc-k">办理渠道</div><div class="zc-v">川商通 APP · 边聊边办 · 全程网办</div>',
+    step===0 ? [['立即开始办理','pri','xzAct(1)']] : null);
+  /* ② 获取授权人信息 */
+  if(step>=1){
+    h += B('本次办理需要获取您（授权人）的实名信息用于填报，信息取自您的电子证照，已实人核验：');
+    h += CARD('🔐 获取授权人信息',
+      ROW('授权人（经办人）','林频生')+
+      ROW('证件号码','5101**********1234')+
+      ROW('联系电话','138****6789')+
+      ROW('信息来源','个人电子证照 · 已核验','ok'),
+      step===1 ? [['确认授权使用','pri','xzAct(2)']] : null);
+  }
+  /* ③ 办理事项确认 */
+  if(step>=2){
+    h += B('授权成功。请确认本次办理的事项信息：');
+    h += CARD('📝 办理事项确认',
+      ROW('事项名称','开办餐饮店一件事')+
+      ROW('申请主体','成都林记餐饮有限公司（法人）')+
+      ROW('经营场所','成都市双流区怡家路 88 号')+
+      ROW('经营项目','餐饮服务（热食类食品制售）'),
+      step===2 ? [['确认无误，开始填报','pri','xzAct(3)']] : null);
+  }
+  /* ④ 表单填写校验 */
+  if(step>=3){
+    h += B('下面填写申请表单，可让我智能填充，也可自行修改：');
+    h += CARD('🧾 申请表单填写',
+      ROW('字号名称', fill?'林记餐饮店':'待填写', fill?'':'bad')+
+      ROW('经营场所地址', fill?'成都市双流区怡家路 88 号':'待填写', fill?'':'bad')+
+      ROW('经营范围','餐饮服务（热食类食品制售）')+
+      ROW('从业人员数','5 人')+
+      '<div class="zc-hint '+(fill?'ok':'bad')+'">'+(fill?'✓ 已智能填充 2 项，表单完整':'⚠ 2 项待填写')+'</div>',
+      (step===3 ? [(!fill?['智能填充表单','','xzFillForm()']:null),['提交校验','pri','xzCheck()']].filter(Boolean) : null));
+    if(step===3 && bad) h += B('⚠ 表单校验未通过：字号名称未填写；经营场所地址未填写。请补全后重新提交，或点击「智能填充表单」由我自动补全。');
+  }
+  /* ⑤ 电子材料上传 */
+  if(step>=4){
+    h += B('✓ 表单校验通过：字号名称、经营场所地址、经营范围、从业人员 4 项全部通过，申请表单已生成。还需要上传电子材料：');
+    h += CARD('📎 电子材料上传',
+      ROW('食品经营许可申请书','系统自动生成 ✓','ok')+
+      ROW('营业执照','电子证照免提交 ✓','ok')+
+      ROW('经营场所平面图', up?'平面图.pdf · 2.1MB ✓':'待上传', up?'ok':'bad')+
+      ROW('食品安全管理制度文本', up?'制度文本.docx · 1.3MB ✓':'待上传', up?'ok':'bad')+
+      (up?'<div class="zc-hint ok">✓ 2 份材料上传成功，已通过格式与大小校验</div>':''),
+      step===4 ? (up ? [['确认材料并提交办件','pri','xzSubmit()']] : [['上传电子材料','pri','xzUpload()']]) : null);
+  }
+  /* ⑥ 提交成功 → 查看进度 */
+  if(step>=5){
+    h += B('🎉 办件提交成功！受理编号：510120261210000012。您可以在「办件记录」中随时查看办理进度，审核结果将通过短信通知授权人林频生。');
+    h += '<div class="zc-msg"><img class="zc-av" src="'+AST.avatar+'"><div class="zc-card"><div class="zc-btns"><button class="pri" onclick="S.retPage=\'xiaozhi\';go(\'records\')">查看办件进度</button></div></div></div>';
+  }
+  return `<div class="zc-root">
+  <div class="zc-nav"><span class="bk" onclick="xzGo('welcome')">‹</span><b>川小智 · 边聊边办</b><span class="st">演示</span></div>
+  <div class="zc-body">${h}</div>
+</div>`;
+}
+
+/* ---------- 办件记录（查看办理进度） ---------- */
+function recordsPage(){
+  return `<div class="rc-root">
+  <div class="rc-nav"><span class="bk" onclick="goBack()">‹</span><b>办件记录</b></div>
+  <div class="rc-item">
+    <div class="rc-top"><b>开办餐饮店一件事</b><span class="st">材料审核中</span></div>
+    <div class="rc-no">受理编号：510120261210000012　|　申请日期：2026-12-10　|　授权人：林频生</div>
+    <div class="rc-tl">
+      <div class="tl-d on"><i></i>提交申请<em>12-10 14:32</em></div>
+      <div class="tl-d on"><i></i>已受理<em>12-10 15:10</em></div>
+      <div class="tl-d cur"><i></i>材料审核<em>进行中</em></div>
+      <div class="tl-d"><i></i>现场核查<em>待办理</em></div>
+      <div class="tl-d"><i></i>办结出件<em>预计 5 个工作日</em></div>
+    </div>
+    <div class="rc-note">法定时限 12 个工作日。审核意见与补正通知将通过短信发送至授权人联系电话，也可随时在此查看进度。</div>
+  </div>
+</div>`;
+}
+
 function xiaozhiPage(){
+  if(S.aiView==='biz') return xzBizPage();
   const H=(l,t,w,h,act)=>`<div class="xz-hit" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px" onclick="${act}"></div>`;
   const T='toast(\'功能待开发，敬请期待\')';
   const chat = S.aiView==='chat';
@@ -1291,11 +1449,11 @@ function xiaozhiPage(){
     H(14,927,347,70,T),
     H(14,1086,347,40,T)
   ].join('') : [
-    H(14,240,347,36,"xzGo('chat')"),
-    H(14,274,347,36,"xzGo('chat')"),
-    H(14,304,347,36,"xzGo('chat')"),
-    [0,1,2,3].map(i=>H(i*93.75,383,93.75,78,"xzGo('chat')")).join(''),
-    H(14,760,347,36,"xzGo('chat')")
+    H(14,240,347,36,"xzGo('biz')"),
+    H(14,274,347,36,"xzGo('biz')"),
+    H(14,304,347,36,"xzGo('biz')"),
+    [0,1,2,3].map(i=>H(i*93.75,383,93.75,78,"xzGo('biz')")).join(''),
+    H(14,760,347,36,"xzGo('biz')")
   ].join('');
   return `<div class="xz-root" data-sb="hide">
   <img class="xz-img" src="${chat?AST.sg_ai_chat:AST.sg_ai}">
@@ -1604,6 +1762,7 @@ hudong(){ return hudongPage(); },
 /* ---------- 搜索首页（历史记录+大家都在搜） / 搜索结果 ---------- */
 searchhome(){ return searchHomePage(); },
 legalLogin(){ return legalLoginPage(); },
+records(){ return recordsPage(); },
 search(){
   const th = THEME[S.client];
   const kw = S.searchKw||'开办餐饮店';
